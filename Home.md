@@ -68,3 +68,6 @@ One can use Microsoft's WebApplicationFactory class to launch multiple APIs for 
 
 
 See the provided projects (especially the .Tester projects, and the .Utils project) for an example implementation of the Factory Pattern.
+
+![SVG1](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1.svg)
+
