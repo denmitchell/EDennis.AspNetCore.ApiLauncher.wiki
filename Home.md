@@ -44,7 +44,7 @@ The first step involves moving the entry-point method and launchSettings.json to
 
 Although it wasn't essential, I kept reusable code in the .Lib Program class and transitioned its main static methods to an instance method.  With this change, the developer can move reusable code to yet another project/NuGet library that can be used by multiple APIs that build in the same way (e.g., using the same configuration pipeline).
 
-![Split Project Step 1a Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1b.PNG)
+![Split Project Step 1a Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1a.PNG)
 
 ### Step 2: Adding an Alternative Entry-Point Project That Can Launch Multiple APIs
 
