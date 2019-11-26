@@ -57,7 +57,7 @@ The default IHost/WebHost Run() method is synchronous, which means that the exec
 # Launcher Pattern
 The current Launcher pattern can be used with both interactive and automated integration testing.  The integration tests merely call each API library's Program().Run command.  To keep the APIs alive, this approach provides an overloaded LauncherUtils.Block() method.  During interactive testing, the threads are blocked on Console.ReadKey().  During automated testing, the threads are blocked on an EventWaitHandle with a specific named GUID signal.
 
-![Launcher Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/LauncherPattern.svg)
+![Launcher Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/LauncherPattern.png)
  
 See the provided projects (especially the .Launcher projects, .Tester projects, and the .Utils project) for an example implementation of the Launcher Pattern.
 
