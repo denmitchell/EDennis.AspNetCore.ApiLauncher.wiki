@@ -1,8 +1,6 @@
 # EDennis.AspNetCore.ApiLauncher
 ASP.NET Core Web API patterns for NuGet Apis and testing multiple dependent APIs
 
-for more information, see the Wiki
-
 ## Motivation
 The motivation for this solution steps from two general problems
 1. Often, ASP.NET Core web applications depend upon one or more child APIs.  When integration testing these APIs, it is a little cumbersome to setup Visual Studio to start multiple projects or to manually start the projects, one by one.  Futhermore, one must ensure that the configured ports for the projects are distinct from each other -- which requires inspecting/updating launchSettings.json files in individual projects. An easier way to launch multiple dependent applications was needed.
