@@ -54,14 +54,14 @@ The default IHost/WebHost Run() method is synchronous, which means that the exec
 
 ## Integration Testing Approaches
 
-# Launcher Pattern
+### Launcher Pattern
 The current Launcher pattern can be used with both interactive and automated integration testing.  The integration tests merely call each API library's Program().Run command.  To keep the APIs alive, this approach provides an overloaded LauncherUtils.Block() method.  During interactive testing, the threads are blocked on Console.ReadKey().  During automated testing, the threads are blocked on an EventWaitHandle with a specific named GUID signal.
 
 ![Launcher Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/LauncherPattern.svg)
  
 See the provided projects (especially the .Launcher projects, .Tester projects, and the .Utils project) for an example implementation of the Launcher Pattern.
 
-# Factory Pattern
+### Factory Pattern
 One can use Microsoft's WebApplicationFactory class to launch multiple APIs for automated integration testing.  Out of the box, the WebApplicationFactory servers wouldn't be able to talk to each other as they are not really accessible to the host computer's virtual loopback interface.  The developer can create communication channels between these test servers by injecting each server's privileged HttpClient into the other APIs.  With this approach, the developer can perform integration tests involving multiple APIs pretty efficiently.  
 
 ![Factory Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/FactoryPattern.svg)
