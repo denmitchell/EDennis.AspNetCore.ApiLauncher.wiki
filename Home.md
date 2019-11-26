@@ -38,33 +38,33 @@ For pedagogic purposes, let's breakup recompose the Program class in a couple of
 
 The first step involves moving the entry-point method and launchSettings.json to a separate Web Application project so that the original API project has reusable, NuGet-packable code without an entry-point.  The image below illustrates this split.  
 
-![Split Project Step 1 Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1.PNG)
+![Split Project Step 1 Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1.svg)
 
 ### Step 1a: Creating a Reusable ProgramBase
 
 Although it wasn't essential, I kept reusable code in the .Lib Program class and transitioned its main static methods to an instance method.  With this change, the developer can move reusable code to yet another project/NuGet library that can be used by multiple APIs that build in the same way (e.g., using the same configuration pipeline).
 
-![Split Project Step 1a Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1a.PNG)
+![Split Project Step 1a Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep1a.svg)
 
 ### Step 2: Adding an Alternative Entry-Point Project That Can Launch Multiple APIs
 
 The default IHost/WebHost Run() method is synchronous, which means that the executing thread will block on the line of code that calls Run().  If you want to launch more than one API, you can wrap the call to IHost/WebHost Run in a Task.Run(()=>{}.  Then you must block the thread from exiting using Console.ReadKey() or some other means.  The image below illustrates an Launcher project that hides the asynchronous work in a Lib.Program().Run command and provides thread blocking as needed. 
 
-![Split Project Step 2 Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep2.PNG)
+![Split Project Step 2 Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/ProjectSplitStep2.svg)
 
 ## Integration Testing Approaches
 
 # Launcher Pattern
 The current Launcher pattern can be used with both interactive and automated integration testing.  The integration tests merely call each API library's Program().Run command.  To keep the APIs alive, this approach provides an overloaded LauncherUtils.Block() method.  During interactive testing, the threads are blocked on Console.ReadKey().  During automated testing, the threads are blocked on an EventWaitHandle with a specific named GUID signal.
 
-![Launcher Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/LauncherPattern.PNG)
+![Launcher Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/LauncherPattern.svg)
  
 See the provided projects (especially the .Launcher projects, .Tester projects, and the .Utils project) for an example implementation of the Launcher Pattern.
 
 # Factory Pattern
 One can use Microsoft's WebApplicationFactory class to launch multiple APIs for automated integration testing.  Out of the box, the WebApplicationFactory servers wouldn't be able to talk to each other as they are not really accessible to the host computer's virtual loopback interface.  The developer can create communication channels between these test servers by injecting each server's privileged HttpClient into the other APIs.  With this approach, the developer can perform integration tests involving multiple APIs pretty efficiently.  
 
-![Factory Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/FactoryPattern.PNG)
+![Factory Pattern Image](https://github.com/denmitchell/EDennis.AspNetCore.ApiLauncher/blob/master/doc/FactoryPattern.svg)
 
 
 See the provided projects (especially the .Tester projects, and the .Utils project) for an example implementation of the Factory Pattern.
